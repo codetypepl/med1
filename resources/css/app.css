@@ -1,0 +1,128 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: #111827;
+  background-color: #ffffff;
+}
+
+.form-container {
+  @apply max-w-md mx-auto bg-white rounded-xl p-8 border border-gray-100;
+}
+
+.form-field {
+  @apply mb-5;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-gray-900 mb-2;
+}
+
+.form-input {
+  @apply w-full px-4 py-3 border border-gray-200 rounded-xl 
+         placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 
+         focus:border-blue-500 transition-all duration-200 text-base;
+}
+
+.form-help {
+  @apply mt-1 text-sm text-gray-500;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center px-6 py-3 
+         text-sm font-semibold rounded-xl bg-blue-600 text-white hover:bg-blue-700 
+         focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-300 
+         disabled:cursor-not-allowed transition-all duration-200;
+}
+
+.card {
+  @apply bg-white rounded-xl border border-gray-100 p-6;
+}
+
+.card-header {
+  @apply border-b border-gray-100 pb-4 mb-6;
+}
+
+.card-title {
+  @apply text-xl font-semibold text-gray-900;
+}
+
+.patient-info {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+
+.patient-info-field {
+  @apply flex flex-col space-y-1;
+}
+
+.patient-info-label {
+  @apply text-sm font-medium text-gray-500;
+}
+
+.patient-info-value {
+  @apply text-base font-semibold text-gray-900;
+}
+
+.results-container {
+  @apply space-y-6;
+}
+
+.result-order {
+  @apply card;
+}
+
+.result-order-header {
+  @apply flex items-center justify-between mb-6;
+}
+
+.result-order-id {
+  @apply text-lg font-semibold text-gray-900;
+}
+
+.results-table {
+  @apply w-full;
+}
+
+.results-table th {
+  @apply text-left py-3 px-4 text-sm font-medium text-gray-500 border-b border-gray-100;
+}
+
+.results-table td {
+  @apply py-4 px-4 text-sm border-b border-gray-50 last:border-b-0;
+}
+
+.result-name {
+  @apply font-medium text-gray-900;
+}
+
+.result-value {
+  @apply font-semibold text-gray-900;
+}
+
+.result-reference {
+  @apply text-gray-500;
+}
+
+.spinner {
+  @apply animate-spin w-6 h-6 border-2 border-gray-200 border-t-blue-600 rounded-full;
+}
+
+.toast {
+  @apply fixed top-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 
+         transform translate-x-full transition-transform duration-300 ease-in-out;
+}
+
+.toast.show {
+  @apply translate-x-0;
+}
+
+.toast-success {
+  @apply bg-green-500;
+}
+
+.toast-error {
+  @apply bg-red-500;
+}

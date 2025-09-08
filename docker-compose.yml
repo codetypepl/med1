@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  app:
+    image: php:8.2-apache
+    container_name: medical_results_app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    env_file:
+      - .env.docker
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html/public
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - medical_results_network
+    ports:
+      - "8080:80"
+    command: >
+      bash -c "
+      apt-get update &&
+      apt-get install -y git unzip libzip-dev default-mysql-client &&
+      docker-php-ext-install pdo pdo_mysql zip &&
+      curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer &&
+      a2enmod rewrite &&
+      echo '<VirtualHost *:80>' > /etc/apache2/sites-available/000-default.conf &&
+      echo '    DocumentRoot /var/www/html/public' >> /etc/apache2/sites-available/000-default.conf &&
+      echo '    <Directory /var/www/html/public>' >> /etc/apache2/sites-available/000-default.conf &&
+      echo '        Options Indexes FollowSymLinks' >> /etc/apache2/sites-available/000-default.conf &&
+      echo '        AllowOverride All' >> /etc/apache2/sites-available/000-default.conf &&
+      echo '        Require all granted' >> /etc/apache2/sites-available/000-default.conf &&
+      echo '    </Directory>' >> /etc/apache2/sites-available/000-default.conf &&
+      echo '    ErrorLog /var/log/apache2/error.log' >> /etc/apache2/sites-available/000-default.conf &&
+      echo '    CustomLog /var/log/apache2/access.log combined' >> /etc/apache2/sites-available/000-default.conf &&
+      echo '</VirtualHost>' >> /etc/apache2/sites-available/000-default.conf &&
+      cd /var/www/html &&
+      composer install --no-interaction --no-dev --optimize-autoloader &&
+      php artisan key:generate &&
+      php artisan jwt:secret --force &&
+      php artisan migrate --force &&
+      php artisan import:csv results.csv &&
+      mysql --skip-ssl -h database -u medical_user -pmedical_secure_password_123 medical_results -e 'UPDATE patients SET birth_date = DATE(birth_date);' &&
+      echo 'Application setup completed!' &&
+      echo 'Available logins:' &&
+      mysql --skip-ssl -h database -u medical_user -pmedical_secure_password_123 medical_results -e 'SELECT CONCAT(\"Login: \", name, surname, \"    Password: \", DATE(birth_date)) FROM patients;' &&
+      apache2-foreground
+      "
+
+  database:
+    image: mysql:8.0
+    container_name: medical_results_database
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password_secure_123
+      - MYSQL_DATABASE=medical_results
+      - MYSQL_USER=medical_user
+      - MYSQL_PASSWORD=medical_secure_password_123
+    volumes:
+      - medical_results_db_data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    networks:
+      - medical_results_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  medical_results_db_data:
+    driver: local
+
+networks:
+  medical_results_network:
+    driver: bridge

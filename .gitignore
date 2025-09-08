@@ -1,0 +1,133 @@
+# Laravel
+/vendor/
+/node_modules/
+/public/hot
+/public/storage
+/public/build
+/storage/*.key
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.fleet
+/.idea
+/.vscode
+
+# Laravel specific
+/bootstrap/cache/*.php
+bootstrap/cache/*
+!bootstrap/cache/.gitkeep
+storage/app/*
+!storage/app/public
+!storage/app/.gitkeep
+storage/framework/cache/data/*
+!storage/framework/cache/data/.gitkeep
+storage/framework/sessions/*
+!storage/framework/sessions/.gitkeep
+storage/framework/testing/*
+!storage/framework/testing/.gitkeep
+storage/framework/views/*
+!storage/framework/views/.gitkeep
+storage/logs/*
+!storage/logs/.gitkeep
+
+# Database
+*.sqlite
+*.sqlite-journal
+
+# Composer
+composer.phar
+composer.lock
+
+# Node
+package-lock.json
+yarn.lock
+
+# Docker
+docker-compose.override.yml
+.docker/
+
+# Testing
+coverage/
+.nyc_output/
+test-results.json
+vitest.config.js.timestamp-*
+
+# IDE
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.history/*
+
+# OS
+Thumbs.db
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# CSV data files
+*.csv
+!results.csv
+
+# Build artifacts
+dist/
+build/
+
+# Temporary files
+*.tmp
+*.temp
+.temp/
+.tmp/
+
+# Cache
+.cache/
+*.cache
+
+# Environment variables
+.env.*
+!.env.example
+!.env.docker
+
+# PHP
+*.pid
+*.seed
+*.pid.lock
+
+# Laravel Mix
+/public/css/app.css
+/public/js/app.js
+/public/mix-manifest.json
+
+# Vite
+/public/build/
+/public/hot
+
+# PHPUnit
+.phpunit.cache/
+phpunit.xml
+!phpunit.xml.dist
+
+# Laravel Telescope
+/public/vendor/telescope
+
+# Laravel Horizon
+/public/vendor/horizon
